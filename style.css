@@ -1,0 +1,71 @@
+/* Reset + basics */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Arial, sans-serif; background:#eef2f3; color:#222; line-height:1.5; min-height:100vh; display:flex; flex-direction:column; }
+header { background:linear-gradient(135deg, #2e8b57, #246b45); color:white; padding:18px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.header-left h1 { font-size:1.4rem; }
+.header-left p { font-size:0.95rem; opacity:0.95; margin-top:4px; }
+.header-right { display:flex; align-items:center; gap:8px; }
+
+/* Buttons & UI */
+.icon-btn { background:transparent; border:1px solid rgba(255,255,255,0.2); color:white; padding:8px 10px; border-radius:8px; cursor:pointer; }
+.icon-btn:hover { opacity:0.95; transform:translateY(-1px); }
+nav { background:#333; }
+nav ul { list-style:none; display:flex; justify-content:center; flex-wrap:wrap; gap:6px; padding:8px; }
+nav ul li { margin:0; }
+nav ul li a { color:white; text-decoration:none; padding:10px 12px; border-radius:6px; display:inline-block; transition:background .2s; }
+nav ul li a:hover, nav ul li a.active { background:#575757; }
+
+main { padding:18px; flex:1; }
+
+/* Sections */
+.section { display:none; background:white; padding:20px; max-width:950px; margin:18px auto; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08); transition:transform 0.2s ease-in-out; }
+.section.active { display:block; transform:translateY(-4px); }
+.controls-row { display:flex; gap:8px; align-items:center; margin:8px 0 12px; flex-wrap:wrap; }
+.controls-row input[type="text"] { padding:8px 10px; border-radius:6px; border:1px solid #ccc; min-width:180px; }
+button { padding:8px 14px; background-color:#2e8b57; color:white; border:none; border-radius:6px; cursor:pointer; transition:background 0.2s, transform 0.06s; }
+button:hover { background:#246b45; transform:translateY(-1px); }
+button:active { transform:translateY(0); }
+
+/* panels and lists */
+.panel { background:#f9f9f9; padding:10px; border-radius:8px; margin-top:10px; }
+#courses-list { list-style:none; padding:0; margin-top:10px; display:flex; flex-direction:column; gap:10px; }
+#courses-list li { padding:12px; background:#fff; border-radius:8px; display:flex; gap:10px; align-items:center; justify-content:space-between; border:1px solid #eee; flex-wrap:wrap; }
+.course-meta { display:flex; gap:10px; align-items:center; }
+.course-actions { display:flex; gap:8px; align-items:center; }
+
+/* completed */
+.completed { opacity:0.95; box-shadow: inset 0 -4px 0 rgba(46,139,87,0.06); border-left:6px solid #2e8b57; }
+
+/* teacher lists */
+#teacher-student-list p { margin:6px 0; padding:8px; background:#fff; border-radius:6px; display:flex; justify-content:space-between; gap:10px; align-items:center; border:1px solid #eee; }
+
+/* badges */
+.badge { display:inline-block; padding:6px 8px; border-radius:12px; background:#fff7e6; border:1px solid #ffdca8; margin-right:6px; margin-bottom:6px; font-size:0.95rem; }
+
+/* notification list */
+#notification-list p { padding:8px; border-radius:6px; background:#fff; margin-bottom:8px; border:1px solid #eee; }
+
+/* quiz */
+.quiz-question { font-weight:600; margin:8px 0; }
+#quiz-options button { display:block; width:100%; text-align:left; margin:8px 0; }
+
+/* profile / certificate */
+#certificateCanvas { border:1px solid #ddd; margin-top:10px; max-width:100%; height:auto; }
+
+/* footer */
+footer { text-align:center; padding:12px; background:#222; color:white; margin-top:18px; }
+
+/* small screens */
+@media (max-width:768px) {
+  nav ul { flex-direction:column; align-items:center; }
+  .controls-row { flex-direction:column; align-items:stretch; }
+}
+
+/* Dark Mode */
+body.dark { background:#111; color:#ddd; }
+body.dark header { background:linear-gradient(135deg,#133b27,#0f2b21); }
+body.dark nav { background:#000; }
+body.dark nav ul li a { color:#ddd; }
+body.dark .section { background:#1c1c1c; color:#eee; box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+body.dark .panel { background:#151515; border:1px solid rgba(255,255,255,0.03); }
+body.dark button { background:#2f7a5a; }
