@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Digital Learning Platform</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <h1 id="page-title">Digital Learning Platform</h1>
+      <p id="page-subtitle">For Rural School Students in Nabha</p>
+    </div>
+    <div class="header-right">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Government_of_India_logo.svg" alt="Gov logo" width="110" />
+      <button id="dark-mode-toggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+      <button id="profile-btn" class="icon-btn" onclick="showSection('profile')">👤</button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a onclick="showSection('welcome')" class="active" id="nav-welcome">Home</a></li>
+      <li><a onclick="showSection('courses')" id="nav-courses">Courses</a></li>
+      <li><a onclick="showSection('quiz')" id="nav-quiz">Quizzes</a></li>
+      <li><a onclick="showSection('training')" id="nav-training">Teacher Training</a></li>
+      <li><a onclick="showSection('teacher')" id="nav-teacher">Teacher Dashboard</a></li>
+      <li><a onclick="showSection('parent')" id="nav-parent">Parent Dashboard</a></li>
+      <li><a onclick="showSection('innovation')" id="nav-innovation">Innovation</a></li>
+      <li><a onclick="showSection('notifications')" id="nav-notifications">Notifications</a></li>
+      <li><a onclick="showSection('login')" id="nav-login">Login</a></li>
+      <li><a onclick="showSection('about')" id="nav-about">About</a></li>
+      <li><a id="logout-btn" onclick="logout()" style="display:none;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main content -->
+  <main>
+    <!-- Welcome -->
+    <section id="welcome" class="section active">
+      <h2>Welcome to our Website</h2>
+      <p>Helping rural students in Nabha access quality digital learning resources and develop valuable skills.</p>
+      <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=ee0f1a3a11aebd2c4d9a2763fa197e8c" alt="students" width="100%" style="max-width:650px;border-radius:10px;margin-top:12px;">
+      <div style="margin-top:12px;">
+        <span id="choose-lang">Choose Language:</span>
+        <button onclick="changeLanguage('en')">English</button>
+        <button onclick="changeLanguage('hi')">हिंदी</button>
+        <button onclick="changeLanguage('pa')">ਪੰਜਾਬੀ</button>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" class="section">
+      <h2>Courses Offered</h2>
+      <div class="controls-row">
+        <input type="text" id="course-search" placeholder="Search Courses..." oninput="searchCourses()" />
+        <button onclick="downloadAllCertificates()">Download All Certificates</button>
+      </div>
+
+      <ul id="courses-list"></ul>
+
+      <!-- Admin Only: Add Course Form -->
+      <div id="admin-course-form" class="panel hidden">
+        <h3>Add New Course</h3>
+        <input type="text" id="new-course-name" placeholder="Course Name" required /><br />
+        <input type="text" id="new-course-link" placeholder="Course Link (URL)" required /><br />
+        <button onclick="addNewCourse()">Add Course</button>
+      </div>
+    </section>
+
+    <!-- Quizzes -->
+    <section id="quiz" class="section">
+      <h2>Interactive Quizzes 🎮</h2>
+      <p>Select a subject to begin:</p>
+      <div class="controls-row">
+        <button onclick="startSubjectQuiz('math')">Math</button>
+        <button onclick="startSubjectQuiz('science')">Science</button>
+        <button onclick="startSubjectQuiz('english')">English</button>
+        <button onclick="startSubjectQuiz('gk')">GK</button>
+        <button onclick="startSubjectQuiz('history')">History</button>
+        <button onclick="startSubjectQuiz('geography')">Geography</button>
+      </div>
+
+      <div id="quiz-container" class="panel" style="display:none;">
+        <div id="quiz-question" class="quiz-question"></div>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-progress"></p>
+        <p id="quiz-result"></p>
+      </div>
+
+      <h3>Leaderboards 🏆</h3>
+      <div id="leaderboard" class="panel"></div>
+    </section>
+
+    <!-- Teacher Training -->
+    <section id="training" class="section">
+      <h2>Teacher Training Modules 🎓</h2>
+      <p>Upskilling educators with modules in:</p>
+      <ul>
+        <li id="training1">Digital Teaching Methods</li>
+        <li id="training2">Blended Learning Techniques</li>
+        <li id="training3">Classroom Gamification</li>
+        <li id="training4">Effective Online Assessments</li>
+      </ul>
+    </section>
+
+    <!-- Teacher Dashboard -->
+    <section id="teacher" class="section">
+      <h2>Teacher Dashboard 👩‍🏫</h2>
+      <p>Manage student progress and training resources:</p>
+
+      <h3>Student List</h3>
+      <div id="teacher-student-list" class="panel"></div>
+
+      <h3>Add Training Resource</h3>
+      <input type="text" id="training-title" placeholder="Module Title" /><br />
+      <input type="text" id="training-link" placeholder="Resource Link (URL)" /><br />
+      <button onclick="addTrainingResource()">Add Resource</button>
+
+      <h4>Existing Training Resources:</h4>
+      <ul id="teacher-training-list" class="panel"></ul>
+
+      <h4>Post Notification</h4>
+      <textarea id="notification-text" placeholder="Write an announcement (teachers/admins only)"></textarea><br />
+      <button onclick="postNotification()">Post Announcement</button>
+    </section>
+
+    <!-- Parent Dashboard -->
+    <section id="parent" class="section">
+      <h2>Parent Dashboard 👨‍👩‍👧‍👦</h2>
+      <p>Monitor your child’s learning progress:</p>
+      <div id="parent-progress" class="panel"></div>
+    </section>
+
+    <!-- Notifications -->
+    <section id="notifications" class="section">
+      <h2>Notifications 🔔</h2>
+      <div id="notification-list" class="panel"></div>
+    </section>
+
+    <!-- Innovation -->
+    <section id="innovation" class="section">
+      <h2>Innovation 🌱</h2>
+      <p>This platform is specially designed for rural India with:</p>
+      <ul>
+        <li>⚡ Solar-powered devices for schools</li>
+        <li>🌐 Offline and low-bandwidth support</li>
+        <li>🤝 Community involvement in learning</li>
+        <li>🗣️ Local language content</li>
+      </ul>
+      <div class="image-row">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTveG9xdcdfHAhI-CIDBjfCb0cZVYo7v5EKqw&s" width="200" alt="innovation" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz6q3TQon6THXWTzfe1uMxEHi-kdooCPT_Ow&s" width="250" alt="innovation2" />
+      </div>
+    </section>
+
+    <!-- Login -->
+    <section id="login" class="section">
+      <h2>Login</h2>
+      <form onsubmit="handleLogin(event)">
+        <label id="role-label">Role:</label>
+        <select id="role">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="parent">Parent</option>
+          <option value="admin">Admin</option>
+        </select><br />
+        <label id="username-label">Username:</label>
+        <input type="text" id="username" required /><br />
+        <label id="password-label">Password:</label>
+        <input type="password" id="password" required /><br />
+        <button type="submit" id="login-btn">Login / Register</button>
+      </form>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile" class="section">
+      <h2>My Profile 👤</h2>
+      <div id="profile-info" class="panel"></div>
+
+      <h3>Badges 🏅</h3>
+      <div id="badge-list" class="panel"></div>
+
+      <h3>Certificates</h3>
+      <div>
+        <button onclick="generateCertificate()">Generate Certificate</button>
+        <button onclick="downloadCertificatePNG()">Download Certificate PNG</button>
+        <canvas id="certificateCanvas" width="1200" height="675" style="display:none;"></canvas>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <h1>About This Platform</h1>
+      <p>This platform empowers rural students with free access to digital learning materials and skill development tools.</p>
+      <img src="https://img.jagranjosh.com/images/2023/July/2872023/Government-Initiatives-for-Schools-min.jpg" width="289" alt="about" />
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Digital Learning Platform. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
